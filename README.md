@@ -56,7 +56,7 @@ Operações CRUD usadas (arquivo `banco.py`):
    ```bash
    python3 -m pip install mysql-connector-python
    ```
-3. Crie o banco: abra o arquivo `banco.sql` no HeidiSQL (ou outro cliente MySQL) e execute o script inteiro.
+3. No MySQL (pelo HeidiSQL), crie o banco `smartpark` com as tabelas `estado` e `movimentacoes`, e insira na tabela `estado` a linha com `id = 1`.
 4. Abra o `config.py` e coloque os dados do **seu** MySQL em `DB_USUARIO` e `DB_SENHA`.
 5. Rode o sistema:
    ```bash
@@ -72,4 +72,3 @@ Operações CRUD usadas (arquivo `banco.py`):
 | relatorios.py | Relatórios e tabela de preços |
 | config.py | Constantes do estacionamento e dados de conexão com o MySQL |
 | banco.py | Conexão com o MySQL e operações CRUD |
-| banco.sql | Script que cria o banco e as tabelas |
