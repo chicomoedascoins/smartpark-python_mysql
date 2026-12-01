@@ -16,6 +16,7 @@ def exibir_menu():
     print("4 - Consultar faturamento")
     print("5 - Relatório de movimentações")
     print("6 - Consultar tabela de preços")
+    print("7 - Zerar dados do banco")
     print("0 - Encerrar sistema")
     print("=" * 38)
 
@@ -47,7 +48,7 @@ def main():
                 if nova_ocupacao > ocupadas:
                     entradas += 1
                     db.salvar_estado(nova_ocupacao, entradas, saidas, faturamento)
-                    db.registrar_entrada()
+                    db.registrar_movimentacao("ENTRADA")
                 ocupadas = nova_ocupacao
             case 2:
                 horas = mov.registrar_saida(ocupadas)
@@ -58,7 +59,7 @@ def main():
                     faturamento = fin.acrescentar_faturamento(faturamento, valor)
                     mov.emitir_comprovante(horas, valor)
                     db.salvar_estado(ocupadas, entradas, saidas, faturamento)
-                    db.registrar_saida()
+                    db.registrar_movimentacao("SAIDA", horas, valor)
             case 3:
                 rel.mostrar_vagas(ocupadas)
             case 4:
@@ -67,13 +68,17 @@ def main():
                 rel.mostrar_relatorio(entradas, saidas, ocupadas, faturamento)
             case 6:
                 rel.mostrar_tabela_precos()
+            case 7:
+                db.apagar_historico()
+                ocupadas, entradas, saidas, faturamento = 0, 0, 0, 0.0
+                print("\nDados zerados com sucesso!")
             case 0:
                 print("\nEncerrando o SmartPark... Até logo!")
                 rel.mostrar_resumo_final(entradas, saidas, faturamento)
                 executando = False
             case _:
                 if opcao != -1:
-                    print("\nOpção inexistente! Escolha uma opção de 0 a 6.")
+                    print("\nOpção inexistente! Escolha uma opção de 0 a 7.")
 
 
 if __name__ == "__main__":

@@ -34,9 +34,10 @@ def salvar_estado(ocupadas, entradas, saidas, faturamento):
              (ocupadas, entradas, saidas, faturamento))
 
 
-def registrar_entrada():
-    executar("INSERT INTO veiculos_estacionados (data_entrada) VALUES (CURDATE())")
+def registrar_movimentacao(tipo, horas=None, valor=0.0):
+    executar("INSERT INTO movimentacoes (tipo, horas, valor, data) VALUES (%s, %s, %s, CURDATE())", (tipo, horas, valor))
 
 
-def registrar_saida():
-    executar("DELETE FROM veiculos_estacionados ORDER BY id LIMIT 1")
+def apagar_historico():
+    executar("DELETE FROM movimentacoes")
+    executar("UPDATE estado SET vagas_ocupadas = 0, total_entradas = 0, total_saidas = 0, faturamento = 0 WHERE id = 1")

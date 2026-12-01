@@ -17,6 +17,7 @@ Na Fase 01 os dados ficavam só na memória. Na Fase 02 o sistema foi integrado 
 4. Consultar faturamento (total, quantidade de saídas e média por saída)
 5. Relatório de movimentações
 6. Tabela de preços (simulação de 1h a 5h)
+7. Zerar dados do banco
 0. Encerrar com resumo final
 
 ## Configurações do estacionamento
@@ -28,16 +29,16 @@ Banco `smartpark`, com duas tabelas:
 | Tabela | O que guarda |
 |---|---|
 | `estado` | Uma única linha com as vagas ocupadas, o total de entradas, o total de saídas e o faturamento |
-| `veiculos_estacionados` | Uma linha para cada veículo que está estacionado, com a data de entrada |
+| `movimentacoes` | O histórico de cada entrada e saída (tipo, horas, valor cobrado e data) |
 
 Operações CRUD usadas (arquivo `banco.py`):
 
 | Operação | Onde é usada |
 |---|---|
 | **SELECT** | Carregar os contadores ao abrir o programa |
-| **INSERT** | Registrar a entrada do veículo na tabela `veiculos_estacionados` |
+| **INSERT** | Gravar cada entrada e saída na tabela `movimentacoes` |
 | **UPDATE** | Atualizar os contadores na tabela `estado` após cada operação válida |
-| **DELETE** | Remover o veículo da tabela `veiculos_estacionados` na saída |
+| **DELETE** | Apagar o histórico e zerar os contadores (opção 7) |
 
 ## Requisitos
 - Python 3.10 ou superior (o projeto usa `match...case`)
@@ -54,7 +55,7 @@ Operações CRUD usadas (arquivo `banco.py`):
    ```bash
    python3 -m pip install mysql-connector-python
    ```
-3. No MySQL (pelo HeidiSQL), crie o banco `smartpark` com as tabelas `estado` e `veiculos_estacionados`, e insira na tabela `estado` a linha com `id = 1`.
+3. No MySQL (pelo HeidiSQL), crie o banco `smartpark` com as tabelas `estado` e `movimentacoes`, e insira na tabela `estado` a linha com `id = 1`.
 4. Abra o `banco.py` e, na função `conectar()`, coloque o usuário e a senha do **seu** MySQL.
 5. Rode o sistema:
    ```bash
