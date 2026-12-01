@@ -37,12 +37,11 @@ def confirmar(pergunta):
 
 
 def main():
-    estado = db.carregar_estado()
-    if estado is None:
-        print("\nNão foi possível conectar ao MySQL. Verifique o config.py.")
+    try:
+        ocupadas, entradas, saidas, faturamento = db.carregar_estado()
+    except Exception as erro:
+        print("\nNão foi possível conectar ao MySQL:", erro)
         return
-
-    ocupadas, entradas, saidas, faturamento = estado
 
     executando = True
     while executando:
@@ -79,9 +78,9 @@ def main():
                 db.listar_movimentacoes()
             case 8:
                 if confirmar("Tem certeza que deseja apagar todos os dados?"):
-                    if db.apagar_historico():
-                        ocupadas, entradas, saidas, faturamento = 0, 0, 0, 0.0
-                        print("\nDados zerados com sucesso!")
+                    db.apagar_historico()
+                    ocupadas, entradas, saidas, faturamento = 0, 0, 0, 0.0
+                    print("\nDados zerados com sucesso!")
                 else:
                     print("\nOperação cancelada.")
             case 0:
