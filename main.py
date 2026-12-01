@@ -37,15 +37,12 @@ def confirmar(pergunta):
 
 
 def main():
-    # Carrega do MySQL os contadores salvos na última execução (SELECT)
     estado = db.carregar_estado()
     if estado is None:
-        print("\nNão foi possível conectar ao MySQL.")
-        print("Verifique se o servidor está ligado e os dados em config.py.")
+        print("\nNão foi possível conectar ao MySQL. Verifique o config.py.")
         return
 
     ocupadas, entradas, saidas, faturamento = estado
-    print("\nDados carregados do banco com sucesso!")
 
     executando = True
     while executando:
@@ -57,7 +54,6 @@ def main():
                 nova_ocupacao = mov.registrar_entrada(ocupadas)
                 if nova_ocupacao > ocupadas:
                     entradas += 1
-                    # Grava a entrada no banco (UPDATE + INSERT)
                     db.salvar_estado(nova_ocupacao, entradas, saidas, faturamento)
                     db.registrar_movimentacao("ENTRADA")
                 ocupadas = nova_ocupacao
@@ -69,7 +65,6 @@ def main():
                     saidas += 1
                     faturamento = fin.acrescentar_faturamento(faturamento, valor)
                     mov.emitir_comprovante(horas, valor)
-                    # Grava a saída no banco (UPDATE + INSERT)
                     db.salvar_estado(ocupadas, entradas, saidas, faturamento)
                     db.registrar_movimentacao("SAIDA", horas, valor)
             case 3:
@@ -81,10 +76,8 @@ def main():
             case 6:
                 rel.mostrar_tabela_precos()
             case 7:
-                # Lista as últimas movimentações gravadas (SELECT)
                 db.listar_movimentacoes()
             case 8:
-                # Apaga o histórico e zera os contadores (DELETE)
                 if confirmar("Tem certeza que deseja apagar todos os dados?"):
                     if db.apagar_historico():
                         ocupadas, entradas, saidas, faturamento = 0, 0, 0, 0.0

@@ -6,11 +6,9 @@ OCUPACAO_INICIAL = 0
 FATURAMENTO_INICIAL = 0.00
 PERMANENCIA_MINIMA = 1
 
-# ---------- Conexão com o MySQL (FASE 02) ----------
-# Cada integrante coloca aqui os dados do SEU MySQL.
-# ATENÇÃO: apague a senha antes de enviar para o GitHub!
+# banco de dados
 DB_HOST = "127.0.0.1"
 DB_PORTA = 3306
 DB_USUARIO = "root"
-DB_SENHA = ""  # coloque aqui a senha do seu MySQL
+DB_SENHA = ""
 DB_NOME = "smartpark"
