@@ -17,8 +17,7 @@ Na Fase 01 os dados ficavam só na memória. Na Fase 02 o sistema foi integrado 
 4. Consultar faturamento (total, quantidade de saídas e média por saída)
 5. Relatório de movimentações
 6. Tabela de preços (simulação de 1h a 5h)
-7. Histórico salvo no banco (últimas entradas e saídas gravadas)
-8. Zerar dados do banco (pede confirmação antes de apagar)
+7. Zerar dados do banco
 0. Encerrar com resumo final
 
 ## Configurações do estacionamento
@@ -36,10 +35,10 @@ Operações CRUD usadas (arquivo `banco.py`):
 
 | Operação | Onde é usada |
 |---|---|
-| **SELECT** | Carregar os contadores ao abrir o programa e listar o histórico (opção 7) |
+| **SELECT** | Carregar os contadores ao abrir o programa |
 | **INSERT** | Gravar cada entrada e saída na tabela `movimentacoes` |
 | **UPDATE** | Atualizar os contadores na tabela `estado` após cada operação válida |
-| **DELETE** | Apagar o histórico e zerar os contadores (opção 8) |
+| **DELETE** | Apagar o histórico e zerar os contadores (opção 7) |
 
 ## Requisitos
 - Python 3.10 ou superior (o projeto usa `match...case`)

@@ -16,8 +16,7 @@ def exibir_menu():
     print("4 - Consultar faturamento")
     print("5 - Relatório de movimentações")
     print("6 - Consultar tabela de preços")
-    print("7 - Histórico salvo no banco")
-    print("8 - Zerar dados do banco")
+    print("7 - Zerar dados do banco")
     print("0 - Encerrar sistema")
     print("=" * 38)
 
@@ -29,11 +28,6 @@ def ler_opcao():
         print("\n opção inválida! Digite apenas números.")
         opcao = -1
     return opcao
-
-
-def confirmar(pergunta):
-    resposta = input(pergunta + " (s/n): ").strip().lower()
-    return resposta == "s"
 
 
 def main():
@@ -75,21 +69,16 @@ def main():
             case 6:
                 rel.mostrar_tabela_precos()
             case 7:
-                db.listar_movimentacoes()
-            case 8:
-                if confirmar("Tem certeza que deseja apagar todos os dados?"):
-                    db.apagar_historico()
-                    ocupadas, entradas, saidas, faturamento = 0, 0, 0, 0.0
-                    print("\nDados zerados com sucesso!")
-                else:
-                    print("\nOperação cancelada.")
+                db.apagar_historico()
+                ocupadas, entradas, saidas, faturamento = 0, 0, 0, 0.0
+                print("\nDados zerados com sucesso!")
             case 0:
                 print("\nEncerrando o SmartPark... Até logo!")
                 rel.mostrar_resumo_final(entradas, saidas, faturamento)
                 executando = False
             case _:
                 if opcao != -1:
-                    print("\nOpção inexistente! Escolha uma opção de 0 a 8.")
+                    print("\nOpção inexistente! Escolha uma opção de 0 a 7.")
 
 
 if __name__ == "__main__":
