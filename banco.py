@@ -12,7 +12,6 @@ def conectar():
     )
 
 
-# INSERT, UPDATE e DELETE
 def executar(sql, valores=()):
     conexao = conectar()
     cursor = conexao.cursor()
@@ -21,7 +20,6 @@ def executar(sql, valores=()):
     conexao.close()
 
 
-# SELECT
 def consultar(sql, valores=()):
     conexao = conectar()
     cursor = conexao.cursor()
