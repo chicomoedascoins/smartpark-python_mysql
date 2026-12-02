@@ -38,6 +38,6 @@ def registrar_movimentacao(tipo, horas=None, valor=0.0):
     executar("INSERT INTO movimentacoes (tipo, horas, valor, data) VALUES (%s, %s, %s, CURDATE())", (tipo, horas, valor))
 
 
-def apagar_historico():
+def deletar_historico():
     executar("DELETE FROM movimentacoes")
     executar("UPDATE estado SET vagas_ocupadas = 0, total_entradas = 0, total_saidas = 0, faturamento = 0 WHERE id_estado = 1")

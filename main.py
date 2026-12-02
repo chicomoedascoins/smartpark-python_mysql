@@ -69,7 +69,7 @@ def main():
             case 6:
                 rel.mostrar_tabela_precos()
             case 7:
-                db.apagar_historico()
+                db.deletar_historico()
                 ocupadas, entradas, saidas, faturamento = 0, 0, 0, 0.0
                 print("\nDados zerados com sucesso!")
             case 0:
