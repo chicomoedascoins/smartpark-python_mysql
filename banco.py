@@ -23,14 +23,14 @@ def executar(sql, valores=()):
 def carregar_estado():
     conexao = conectar()
     cursor = conexao.cursor()
-    cursor.execute("SELECT vagas_ocupadas, total_entradas, total_saidas, faturamento FROM estado WHERE id = 1")
+    cursor.execute("SELECT vagas_ocupadas, total_entradas, total_saidas, faturamento FROM estado WHERE id_estado = 1")
     linha = cursor.fetchone()
     conexao.close()
     return linha[0], linha[1], linha[2], float(linha[3])
 
 
 def salvar_estado(ocupadas, entradas, saidas, faturamento):
-    executar("UPDATE estado SET vagas_ocupadas = %s, total_entradas = %s, total_saidas = %s, faturamento = %s WHERE id = 1",
+    executar("UPDATE estado SET vagas_ocupadas = %s, total_entradas = %s, total_saidas = %s, faturamento = %s WHERE id_estado = 1",
              (ocupadas, entradas, saidas, faturamento))
 
 
@@ -40,4 +40,4 @@ def registrar_movimentacao(tipo, horas=None, valor=0.0):
 
 def apagar_historico():
     executar("DELETE FROM movimentacoes")
-    executar("UPDATE estado SET vagas_ocupadas = 0, total_entradas = 0, total_saidas = 0, faturamento = 0 WHERE id = 1")
+    executar("UPDATE estado SET vagas_ocupadas = 0, total_entradas = 0, total_saidas = 0, faturamento = 0 WHERE id_estado = 1")
