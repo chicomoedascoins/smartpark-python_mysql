@@ -31,11 +31,10 @@ def ler_opcao():
 
 
 def main():
-    try:
-        ocupadas, entradas, saidas, faturamento = db.carregar_estado()
-    except Exception as erro:
-        print("\nNão foi possível conectar ao MySQL:", erro)
+    estado = db.carregar_estado()
+    if estado is None:
         return
+    ocupadas, entradas, saidas, faturamento = estado
 
     executando = True
     while executando:
